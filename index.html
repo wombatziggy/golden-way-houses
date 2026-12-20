@@ -16,6 +16,8 @@ iframe{position:fixed;inset:0;width:100%;height:100dvh;border:0;background:#001f
 <label class="k"><input type="checkbox" id="r" checked>Remember on this device</label><button id="b">Open</button><div id="m" role="status"></div></form></main>
 <iframe id="v" title="Houses" hidden></iframe>
 <script>
+// the lock only works over https
+if(location.protocol==='http:'&&!isSecureContext)location.replace('https:'+location.href.slice(5));
 const SALT='LI/Dt+i1QjZy/D1b5VQ7QA==',ITER=600000,PAGES={"":"p0","home":"p0","h1":"h1","h2":"h2","h3":"h3","h4":"h4","h5":"h5"},$=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const store={get(){try{return localStorage.getItem('gwh')||sessionStorage.getItem('gwh')}catch{return null}},set(k,keep){try{(keep?localStorage:sessionStorage).setItem('gwh',k)}catch{}},clear(){try{localStorage.removeItem('gwh');sessionStorage.removeItem('gwh')}catch{}}};
 let key=null,url=null,run=0;
